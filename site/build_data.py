@@ -16,7 +16,8 @@ a new flavor suffix or a new tag shows up on the next build. Only tags that
 are build dates (YYYY-MM-DD) or `latest` are kept: `test` and rescue tags
 such as `2026-04-14-24.04` are not meant to be pulled.
 
-Exits 0 with "unchanged" if the block is already current.
+The stamp is rewritten on every run, even when the image data is unchanged,
+so the deployed page always shows the date it was built.
 """
 import datetime as dt
 import json
@@ -102,14 +103,15 @@ def main(path: Path) -> int:
     text = path.read_text(encoding="utf-8")
     a, b = text.index(MARK_A), text.index(MARK_B) + len(MARK_B)
     old = text[a:b]
-    # keep the old stamp when only the date changed, so reruns are idempotent
     new = render(collect())
+    # Always write the fresh stamp: CI never commits this file back, so
+    # keeping the old stamp when only the date changed would freeze the
+    # page's "built on" date at whatever was last committed.
     strip = lambda s: re.sub(r'BUILD_STAMP = "[^"]*"', "", s)
-    if strip(old) == strip(new):
-        print("unchanged")
-        return 0
-    path.write_text(text[:a] + new + text[b:], encoding="utf-8")
-    print(f"updated {path}")
+    same = strip(old) == strip(new)
+    if old != new:
+        path.write_text(text[:a] + new + text[b:], encoding="utf-8")
+    print(f"{'data unchanged, stamp refreshed in' if same else 'updated'} {path}")
     return 0
 
 
