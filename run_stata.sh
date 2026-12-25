@@ -7,8 +7,8 @@ then
 fi
 
 VERSION=$1
-TAG=2022-10-14
-MYHUBID=dataeditors
+TAG=2010-06-10
+MYHUBID=sscng
 MYIMG=stata${VERSION}
 STATALIC=$(find $(pwd)/ -name stata.lic.$VERSION | tail -1)
 [[ -z $STATALIC ]] && STATALIC=$(find $(pwd)/ -name stata.lic.17 | tail -1)

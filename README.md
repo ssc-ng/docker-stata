@@ -22,9 +22,9 @@ The [Dockerfile](Dockerfile) contains the build instructions. A few things of no
 Set the `TAG` and `IMAGEID` accordingly. `VERSION` should be the Stata version.
 
 ```
-VERSION=11
-TAG=$(date +%F)
-MYHUBID=dataeditors
+VERSION=10
+TAG=2010-06-10
+MYHUBID=sscng
 MYIMG=stata${VERSION}
 ```
 
@@ -64,13 +64,13 @@ The resulting docker image can be uploaded to [Docker Hub](https://hub.docker.co
 docker push $MYHUBID/${MYIMG}:$TAG
 ```
 
-We can browse the provided images at [https://hub.docker.com/orgs/dataeditors/repositories](https://hub.docker.com/orgs/dataeditors/repositories):
+We can browse the provided images at [https://hub.docker.com/u/sscng](https://hub.docker.com/u/sscng):
 
 ![Screenshot of repository for dataeditors](assets/docker-hub-dataeditors.png)
 
 ## Using the image
 
-Using a pre-built image on [Docker Hub](https://hub.docker.com/repository/docker/dataeditors/) to run a program. 
+Using a pre-built image on [Docker Hub](https://hub.docker.com/u/sscng) to run a program. 
 
 > NOTE: because Stata is proprietary software, we need to mount a license file. 
 
@@ -79,14 +79,14 @@ Using a pre-built image on [Docker Hub](https://hub.docker.com/repository/docker
 ### To enter interactive stata
 
 ```
-VERSION=11
-TAG=2022-10-14
+VERSION=10
+TAG=2010-06-10
 docker run -it --rm \
   -v $(pwd)/stata.lic.${VERSION}:/usr/local/stata${VERSION}/stata.lic \
   -v $(pwd)/code:/code \
   -v $(pwd)/data:/data \
   -v $(pwd)/results:/results \
-  dataeditors/${MYIMG}:${TAG}
+  sscng/${MYIMG}:${TAG}
 ```
 
 ### Running a program
@@ -95,14 +95,14 @@ The docker image has a `ENTRYPOINT` defined, which means it will act as if you w
 
 
 ```
-VERSION=11
-TAG=2022-10-14
+VERSION=10
+TAG=2010-06-10
 docker run -it --rm \
   -v $(pwd)/stata.lic.${VERSION}:/usr/local/stata${VERSION}/stata.lic \
   -v $(pwd)/code:/code \
   -v $(pwd)/data:/data \
   -v $(pwd)/results:/results \
-  dataeditors/${MYIMG}:${TAG} -b program.do
+  sscng/${MYIMG}:${TAG} -b program.do
 ```
 Your program, of course, should reference the `/data` and `/results` directories:
 
@@ -117,10 +117,10 @@ global results "${basedir}results"
 ### Using the container to build a project-specific docker image
 
 - Adjust the `setup.do` file - list all packages you want installed permanently. 
-- Remember to have the `stata.lic.13` file available
+- Remember to have the `stata.lic.10` file available
 - Start your Dockerfile with
 ```
-FROM dataeditors/stata11:2022-10-14
+FROM sscng/stata10:2010-06-10
 # this makes the copy work
 COPY stata.lic.${VERSION} /root/stata.lic
 RUN mv $HOME/stata.lic /usr/local/stata${VERSION}/ 
