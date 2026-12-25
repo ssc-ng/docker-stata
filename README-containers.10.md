@@ -22,11 +22,11 @@
 
 - This is a single (monolithic) image containing all editions. The default is `stata-mp`. If your license is for another edition, add `--entrypoint stata-se` or `--entrypoint stata`.
 
-- Tags correspond to the date of the Stata files, not the date the image was built:
+- Dated tags correspond to the date of the Stata files, not the date the image was built:
 
   | Tag | Stata version |
   |-----|---------------|
-  | `latest`, `2010-06-10` | 10.1 (final update, 10 Jun 2010) |
+  | `latest`, `10.1`, `2010-06-10` | 10.1 (final update, 10 Jun 2010) |
   | `2007-06-26` | 10.0 (original release, 26 Jun 2007) |
 
 - The image is based on Ubuntu 22.04. Later Ubuntu LTS releases no longer provide `libncurses5`, which Stata 10 requires.
